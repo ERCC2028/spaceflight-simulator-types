@@ -1,0 +1,65 @@
+{
+    "name": "@spaceflight-simulator/types",
+    "version": "1.0.0",
+    "description": "",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/ercc2028/spaceflight-simulator-types"
+    },
+    "type": "module",
+    "main": "dist/index.cjs",
+    "module": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        "./blueprints": {
+            "types": "./dist/esm/blueprints/index.d.ts",
+            "import": "./dist/esm/blueprints/index.js",
+            "require": "./dist/cjs/blueprints/index.js"
+        },
+        "./custom_solar_systems": {
+            "types": "./dist/esm/custom_solar_systems/index.d.ts",
+            "import": "./dist/esm/custom_solar_systems/index.js",
+            "require": "./dist/cjs/custom_solar_systems/index.js"
+        },
+        "./notifications": {
+            "types": "./dist/esm/notifications/index.d.ts",
+            "import": "./dist/esm/notifications/index.js",
+            "require": "./dist/cjs/notifications/index.js"
+        },
+        "./settings": {
+            "types": "./dist/esm/settings/index.d.ts",
+            "import": "./dist/esm/settings/index.js",
+            "require": "./dist/cjs/settings/index.js"
+        },
+        "./util": {
+            "types": "./dist/esm/util/index.d.ts",
+            "import": "./dist/esm/util/index.js",
+            "require": "./dist/cjs/util/index.js"
+        },
+        "./worlds": {
+            "types": "./dist/esm/worlds/index.d.ts",
+            "import": "./dist/esm/worlds/index.js",
+            "require": "./dist/cjs/worlds/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc && tsup src --format cjs,esm --dts",
+        "test": "npm run build && node ./dist/test/index.test.js",
+        "prepublishOnly": "npm run build"
+    },
+    "keywords": [
+        "spaceflight simulator",
+        "types"
+    ],
+    "author": "ercc2028",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/node": "^24.2.1"
+    },
+    "dependencies": {
+        "typescript": "^5.9.2"
+    }
+}
